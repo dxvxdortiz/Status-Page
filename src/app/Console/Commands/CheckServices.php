@@ -6,6 +6,7 @@ use App\Models\Check;
 use App\Models\Service;
 use App\Services\HttpChecker;
 use Illuminate\Console\Command;
+use App\Services\TelegramNotifier;
 
 class CheckServices extends Command
 {
@@ -13,11 +14,12 @@ class CheckServices extends Command
 
     protected $description = 'Check the availability of enabled services';
 
-    public function handle(HttpChecker $checker): int
+    public function handle(HttpChecker $checker, TelegramNotifier $telegram): int
     {
         $services = Service::where('enabled', true)->get();
 
         foreach ($services as $service) {
+            $previousStatus = $service->status;
             $this->info("Checking {$service->name}...");
 
             if ($service->type !== 'http' || !$service->url) {
@@ -57,6 +59,25 @@ class CheckServices extends Command
 
             $service->last_checked_at = now();
             $service->save();
+            if (
+    $previousStatus !== 'major_outage' &&
+    $service->status === 'major_outage'
+) {
+    $telegram->sendMessage(
+        "🔴 {$service->name} está caído.\n\n" .
+        "El servicio ha fallado 3 comprobaciones consecutivas."
+    );
+}
+
+if (
+    $previousStatus === 'major_outage' &&
+    $service->status === 'operational'
+) {
+    $telegram->sendMessage(
+        "🟢 {$service->name} se ha recuperado.\n\n" .
+        "El servicio vuelve a responder correctamente."
+    );
+}
 
             if ($result['successful']) {
                 $this->info(
