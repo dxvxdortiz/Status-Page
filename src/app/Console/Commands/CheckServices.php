@@ -7,6 +7,7 @@ use App\Models\Service;
 use App\Services\HttpChecker;
 use Illuminate\Console\Command;
 use App\Services\TelegramNotifier;
+use App\Models\Incident;
 
 class CheckServices extends Command
 {
@@ -58,13 +59,23 @@ class CheckServices extends Command
             }
 
             $service->last_checked_at = now();
-            $service->save();
-            if (
+$service->save();
+
+if (
     $previousStatus !== 'major_outage' &&
     $service->status === 'major_outage'
 ) {
+    $incident = Incident::create([
+        'service_id' => $service->id,
+        'title' => "{$service->name} is unavailable",
+        'description' => "The service failed 3 consecutive checks.",
+        'started_at' => now(),
+        'status' => 'investigating',
+    ]);
+
     $telegram->sendMessage(
-        "🔴 {$service->name} está caído.\n\n" .
+        "🔴 DXVXD STATUS — INCIDENT\n\n" .
+        "{$service->name} está caído.\n\n" .
         "El servicio ha fallado 3 comprobaciones consecutivas."
     );
 }
@@ -73,8 +84,21 @@ if (
     $previousStatus === 'major_outage' &&
     $service->status === 'operational'
 ) {
+    $incident = Incident::where('service_id', $service->id)
+        ->where('status', 'investigating')
+        ->latest('started_at')
+        ->first();
+
+    if ($incident) {
+        $incident->update([
+            'resolved_at' => now(),
+            'status' => 'resolved',
+        ]);
+    }
+
     $telegram->sendMessage(
-        "🟢 {$service->name} se ha recuperado.\n\n" .
+        "🟢 DXVXD STATUS — RECOVERED\n\n" .
+        "{$service->name} se ha recuperado.\n\n" .
         "El servicio vuelve a responder correctamente."
     );
 }

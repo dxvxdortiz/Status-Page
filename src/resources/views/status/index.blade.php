@@ -135,23 +135,37 @@
         }
 
         .uptime-value {
-            font-size: 14px;
-            font-weight: 600;
-        }
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
 
         .uptime-bar {
-            width: 100%;
-            height: 8px;
-            background: #e5e7eb;
-            border-radius: 999px;
-            overflow: hidden;
-        }
+    width: 100%;
+    height: 12px;
+    background: #eef0f2;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+}
 
-        .uptime-fill {
-            height: 100%;
-            background: #22c55e;
-            border-radius: inherit;
-        }
+.uptime-fill {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.4s ease;
+}
+
+.uptime-fill.operational {
+    background: #22c55e;
+}
+
+.uptime-fill.degraded_performance {
+    background: #f59e0b;
+}
+
+.uptime-fill.major_outage {
+    background: #ef4444;
+}
 
         .metrics {
             display: grid;
@@ -191,6 +205,71 @@
             color: #9ca3af;
             font-size: 12px;
         }
+        .incidents {
+    margin-top: 32px;
+}
+
+.section-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.incident-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.incident {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.incident-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.incident-service {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.incident-status {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.incident-status.investigating {
+    color: #dc2626;
+}
+
+.incident-status.resolved {
+    color: #15803d;
+}
+
+.incident-title {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.incident-description {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.incident-time {
+    margin-top: 12px;
+    color: #9ca3af;
+    font-size: 12px;
+}
 
         @media (max-width: 600px) {
             .container {
@@ -272,11 +351,11 @@
                     </div>
 
                     <div class="uptime-bar">
-                        <div
-                            class="uptime-fill"
-                            style="width: {{ $service->uptime(24) }}%"
-                        ></div>
-                    </div>
+    <div
+        class="uptime-fill {{ $service->status }}"
+        style="width: {{ $service->uptime(24) }}%"
+    ></div>
+</div>
 
                 </div>
 
@@ -328,7 +407,79 @@
         @endforeach
 
     </main>
+        <section class="incidents">
 
+        <h2 class="section-title">
+            Past Incidents
+        </h2>
+
+        @if ($incidents->isEmpty())
+
+            <div class="incident">
+                <span class="incident-service">
+                    ✓ No incidents reported
+                </span>
+            </div>
+
+        @else
+
+            <div class="incident-list">
+
+                @foreach ($incidents as $incident)
+
+                    <article class="incident">
+
+                        <div class="incident-header">
+
+                            <span class="incident-service">
+                                {{ $incident->service->name }}
+                            </span>
+
+                            <span class="incident-status {{ $incident->status }}">
+                                {{ ucfirst($incident->status) }}
+                            </span>
+
+                        </div>
+
+                        <div class="incident-title">
+                            {{ $incident->title }}
+                        </div>
+
+                        @if ($incident->description)
+
+                            <div class="incident-description">
+                                {{ $incident->description }}
+                            </div>
+
+                        @endif
+
+                        <div class="incident-time">
+
+                            Started:
+                            {{ $incident->started_at->format('d/m/Y H:i') }}
+
+                            @if ($incident->resolved_at)
+
+                                · Resolved:
+                                {{ $incident->resolved_at->format('d/m/Y H:i') }}
+
+                            @else
+
+                                · Still ongoing
+
+                            @endif
+
+                        </div>
+
+                    </article>
+
+                @endforeach
+
+            </div>
+
+        @endif
+
+    </section>
     <footer class="footer">
         DXVXD Status
     </footer>

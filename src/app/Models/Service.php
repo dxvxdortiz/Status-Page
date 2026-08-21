@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\Incident;
 
 class Service extends Model
 {
@@ -48,4 +49,8 @@ class Service extends Model
 
         return round(($successful / $checks->count()) * 100, 2);
     }
+    public function incidents(): HasMany
+{
+    return $this->hasMany(Incident::class);
+}
 }

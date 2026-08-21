@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Incident;
 use App\Models\Service;
 
 class StatusController extends Controller
@@ -12,8 +13,13 @@ class StatusController extends Controller
             ->orderBy('id')
             ->get();
 
+        $incidents = Incident::with('service')
+            ->latest('started_at')
+            ->get();
+
         return view('status.index', [
             'services' => $services,
+            'incidents' => $incidents,
         ]);
     }
 }
