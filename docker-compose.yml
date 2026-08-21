@@ -19,6 +19,18 @@ services:
       - laravel_storage:/var/www/html/storage
       - laravel_cache:/var/www/html/bootstrap/cache
 
+  scheduler:
+    build:
+      context: ./docker/php
+    volumes:
+      - ./src:/var/www/html
+      - laravel_storage:/var/www/html/storage
+      - laravel_cache:/var/www/html/bootstrap/cache
+    command: php artisan schedule:work
+    depends_on:
+      - php
+      - mariadb
+
   mariadb:
     image: mariadb:latest
     container_name: mariadb
@@ -29,7 +41,7 @@ services:
       MARIADB_ROOT_PASSWORD: root_password
     volumes:
       - mariadb_data:/var/lib/mysql
-  
+
 volumes:
   mariadb_data:
   laravel_storage:

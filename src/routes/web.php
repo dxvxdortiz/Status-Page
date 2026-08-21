@@ -1,7 +1,6 @@
 <?php
 
+use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return 'DXVXD Status';
-});
+Route::get('/', [StatusController::class, 'index']);
