@@ -1,110 +1,36 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'DXVXD Status')</title>
+        <title>{{ config('app.name', 'Laravel') }}</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f5f7fa;
-            color: #1f2937;
-        }
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="font-sans antialiased">
+        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+            @include('layouts.navigation')
 
-        .container {
-            width: min(900px, calc(100% - 32px));
-            margin: 0 auto;
-        }
+            <!-- Page Heading -->
+            @isset($header)
+                <header class="bg-white dark:bg-gray-800 shadow">
+                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                        {{ $header }}
+                    </div>
+                </header>
+            @endisset
 
-        header {
-            padding: 40px 0 20px;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 28px;
-        }
-
-        main {
-            padding-bottom: 60px;
-        }
-                .overall-status {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-
-            padding: 24px;
-            margin-bottom: 32px;
-        }
-
-        .status-icon {
-            font-size: 28px;
-        }
-
-        .overall-status h2 {
-            margin: 0 0 6px;
-        }
-
-        .overall-status p {
-            margin: 0;
-            color: #6b7280;
-        }
-
-        .services h2 {
-            margin-bottom: 12px;
-        }
-
-        .service {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-
-            padding: 20px;
-            margin-bottom: 12px;
-        }
-
-        .service h3 {
-            margin: 0 0 5px;
-        }
-
-        .service p {
-            margin: 0;
-            color: #6b7280;
-        }
-
-        .service-status {
-            font-weight: 600;
-            white-space: nowrap;
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
-    <div class="container">
-        <h1>DXVXD STATUS</h1>
-    </div>
-</header>
-
-<main>
-    @yield('content')
-</main>
-
-</body>
+            <!-- Page Content -->
+            <main>
+                {{ $slot }}
+            </main>
+        </div>
+    </body>
 </html>
