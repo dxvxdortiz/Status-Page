@@ -67,14 +67,14 @@ if (
 ) {
     $incident = Incident::create([
         'service_id' => $service->id,
-        'title' => "{$service->name} is unavailable",
-        'description' => "The service failed 3 consecutive checks.",
+        'title' => "{$service->name} no está disponible",
+        'description' => "El servicio falló tres comprobaciones consecutivas.",
         'started_at' => now(),
         'status' => 'investigating',
     ]);
 
     $telegram->sendMessage(
-        "🔴 DXVXD STATUS — INCIDENT\n\n" .
+        "🔴STATUS — INCIDENT\n\n" .
         "{$service->name} está caído.\n\n" .
         "El servicio ha fallado 3 comprobaciones consecutivas."
     );
@@ -97,7 +97,7 @@ if (
     }
 
     $telegram->sendMessage(
-        "🟢 DXVXD STATUS — RECOVERED\n\n" .
+        "🟢STATUS — RECOVERED\n\n" .
         "{$service->name} se ha recuperado.\n\n" .
         "El servicio vuelve a responder correctamente."
     );

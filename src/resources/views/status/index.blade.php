@@ -4,17 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>DXVXD Status</title>
+    <title>Status</title>
 
     <style>
         * {
             box-sizing: border-box;
         }
 
+        :root {
+            color-scheme: dark;
+        }
+
         body {
             margin: 0;
-            background: #f6f7f9;
-            color: #1f2937;
+            background: #09090b;
+            color: #f4f4f5;
             font-family:
                 Inter,
                 -apple-system,
@@ -36,12 +40,12 @@
         .header h1 {
             margin: 0 0 8px;
             font-size: 32px;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.6px;
         }
 
         .header p {
             margin: 0;
-            color: #6b7280;
+            color: #a1a1aa;
             font-size: 15px;
         }
 
@@ -53,17 +57,18 @@
             padding: 20px 24px;
             margin-bottom: 28px;
 
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
+            background: #111113;
+            border: 1px solid #27272a;
             border-radius: 12px;
         }
 
         .status-dot {
-            width: 12px;
-            height: 12px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
             background: #22c55e;
             flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
         }
 
         .overall-status strong {
@@ -77,8 +82,8 @@
         }
 
         .service {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
+            background: #111113;
+            border: 1px solid #27272a;
             border-radius: 12px;
             padding: 22px 24px;
         }
@@ -94,11 +99,12 @@
             margin: 0;
             font-size: 18px;
             font-weight: 600;
+            color: #fafafa;
         }
 
         .service-description {
             margin: 5px 0 0;
-            color: #6b7280;
+            color: #a1a1aa;
             font-size: 14px;
         }
 
@@ -109,13 +115,13 @@
 
             font-size: 14px;
             font-weight: 500;
-            color: #15803d;
+            color: #4ade80;
             white-space: nowrap;
         }
 
         .service-status .status-dot {
-            width: 9px;
-            height: 9px;
+            width: 8px;
+            height: 8px;
         }
 
         .uptime {
@@ -130,42 +136,29 @@
         }
 
         .uptime-label {
-            color: #6b7280;
+            color: #a1a1aa;
             font-size: 13px;
         }
 
         .uptime-value {
-    font-size: 14px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
+            font-size: 14px;
+            font-weight: 600;
+            color: #f4f4f5;
+        }
 
         .uptime-bar {
-    width: 100%;
-    height: 12px;
-    background: #eef0f2;
-    border-radius: 999px;
-    overflow: hidden;
-    position: relative;
-}
+            width: 100%;
+            height: 8px;
+            background: #27272a;
+            border-radius: 999px;
+            overflow: hidden;
+        }
 
-.uptime-fill {
-    height: 100%;
-    border-radius: inherit;
-    transition: width 0.4s ease;
-}
-
-.uptime-fill.operational {
-    background: #22c55e;
-}
-
-.uptime-fill.degraded_performance {
-    background: #f59e0b;
-}
-
-.uptime-fill.major_outage {
-    background: #ef4444;
-}
+        .uptime-fill {
+            height: 100%;
+            background: #22c55e;
+            border-radius: inherit;
+        }
 
         .metrics {
             display: grid;
@@ -176,100 +169,36 @@
 
         .metric {
             padding: 12px 14px;
-            background: #f9fafb;
-            border: 1px solid #f0f1f3;
+            background: #18181b;
+            border: 1px solid #27272a;
             border-radius: 8px;
         }
 
         .metric-label {
             display: block;
             margin-bottom: 4px;
-            color: #6b7280;
+            color: #a1a1aa;
             font-size: 12px;
         }
 
         .metric-value {
             font-size: 14px;
             font-weight: 600;
+            color: #f4f4f5;
         }
 
         .last-check {
             margin-top: 18px;
-            color: #9ca3af;
+            color: #71717a;
             font-size: 12px;
         }
 
         .footer {
             margin-top: 32px;
             text-align: center;
-            color: #9ca3af;
+            color: #52525b;
             font-size: 12px;
         }
-        .incidents {
-    margin-top: 32px;
-}
-
-.section-title {
-    margin: 0 0 14px;
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.incident-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.incident {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 18px 20px;
-}
-
-.incident-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.incident-service {
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.incident-status {
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.incident-status.investigating {
-    color: #dc2626;
-}
-
-.incident-status.resolved {
-    color: #15803d;
-}
-
-.incident-title {
-    margin: 6px 0 0;
-    font-size: 14px;
-    color: #374151;
-}
-
-.incident-description {
-    margin: 6px 0 0;
-    color: #6b7280;
-    font-size: 13px;
-}
-
-.incident-time {
-    margin-top: 12px;
-    color: #9ca3af;
-    font-size: 12px;
-}
 
         @media (max-width: 600px) {
             .container {
@@ -297,15 +226,15 @@
 <div class="container">
 
     <header class="header">
-        <h1>DXVXD Status</h1>
-        <p>Current status of DXVXD services</p>
+        <h1>Status</h1>
+        <p>Estado actual de los servicios</p>
     </header>
 
     <div class="overall-status">
         <span class="status-dot"></span>
 
         <strong>
-            All Systems Operational
+            Todos los sistemas operativos
         </strong>
     </div>
 
@@ -330,41 +259,60 @@
                     </div>
 
                     <div class="service-status">
+
                         <span class="status-dot"></span>
 
-                        {{ ucfirst(str_replace('_', ' ', $service->status)) }}
+                        @switch($service->status)
+                            @case('operational')
+                                Operativo
+                                @break
+
+                            @case('degraded_performance')
+                                Rendimiento degradado
+                                @break
+
+                            @case('major_outage')
+                                Caída importante
+                                @break
+
+                            @default
+                                Estado desconocido
+                        @endswitch
+
                     </div>
 
                 </div>
 
-
                 <div class="uptime">
 
                     <div class="uptime-header">
+
                         <span class="uptime-label">
-                            Uptime · 24 hours
+                            Disponibilidad · 24 horas
                         </span>
 
                         <span class="uptime-value">
                             {{ number_format($service->uptime(24), 2) }}%
                         </span>
+
                     </div>
 
                     <div class="uptime-bar">
-    <div
-        class="uptime-fill {{ $service->status }}"
-        style="width: {{ $service->uptime(24) }}%"
-    ></div>
-</div>
+
+                        <div
+                            class="uptime-fill"
+                            style="width: {{ $service->uptime(24) }}%"
+                        ></div>
+
+                    </div>
 
                 </div>
-
 
                 <div class="metrics">
 
                     <div class="metric">
                         <span class="metric-label">
-                            24 hours
+                            24 horas
                         </span>
 
                         <span class="metric-value">
@@ -374,7 +322,7 @@
 
                     <div class="metric">
                         <span class="metric-label">
-                            7 days
+                            7 días
                         </span>
 
                         <span class="metric-value">
@@ -384,7 +332,7 @@
 
                     <div class="metric">
                         <span class="metric-label">
-                            30 days
+                            30 días
                         </span>
 
                         <span class="metric-value">
@@ -394,11 +342,10 @@
 
                 </div>
 
-
                 <div class="last-check">
 
-                    Last checked:
-                    {{ $service->last_checked_at?->diffForHumans() ?? 'Never' }}
+                    Última comprobación:
+                    {{ $service->last_checked_at?->diffForHumans() ?? 'Nunca' }}
 
                 </div>
 
@@ -407,81 +354,9 @@
         @endforeach
 
     </main>
-        <section class="incidents">
 
-        <h2 class="section-title">
-            Past Incidents
-        </h2>
-
-        @if ($incidents->isEmpty())
-
-            <div class="incident">
-                <span class="incident-service">
-                    ✓ No incidents reported
-                </span>
-            </div>
-
-        @else
-
-            <div class="incident-list">
-
-                @foreach ($incidents as $incident)
-
-                    <article class="incident">
-
-                        <div class="incident-header">
-
-                            <span class="incident-service">
-                                {{ $incident->service->name }}
-                            </span>
-
-                            <span class="incident-status {{ $incident->status }}">
-                                {{ ucfirst($incident->status) }}
-                            </span>
-
-                        </div>
-
-                        <div class="incident-title">
-                            {{ $incident->title }}
-                        </div>
-
-                        @if ($incident->description)
-
-                            <div class="incident-description">
-                                {{ $incident->description }}
-                            </div>
-
-                        @endif
-
-                        <div class="incident-time">
-
-                            Started:
-                            {{ $incident->started_at->format('d/m/Y H:i') }}
-
-                            @if ($incident->resolved_at)
-
-                                · Resolved:
-                                {{ $incident->resolved_at->format('d/m/Y H:i') }}
-
-                            @else
-
-                                · Still ongoing
-
-                            @endif
-
-                        </div>
-
-                    </article>
-
-                @endforeach
-
-            </div>
-
-        @endif
-
-    </section>
     <footer class="footer">
-        DXVXD Status
+        Status
     </footer>
 
 </div>
